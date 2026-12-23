@@ -1,0 +1,49 @@
+/* local_sectionlock: only applies to sections the current user cannot edit. */
+
+/* The editing controls hidden here carry Bootstrap utility classes (d-flex, d-block...) that use
+   !important themselves, so these rules need !important too. Every selector is scoped to the
+   plugin's own classes. */
+/* stylelint-disable declaration-no-important */
+
+/* No "+" lines to add content or sections inside locked sections (also hidden by the JavaScript). */
+.local-sectionlock-locked .divider,
+.local-sectionlock-locked .changenumsections,
+.local-sectionlock-locked .add-content,
+.local-sectionlock-locked [data-action="open-chooser"],
+.local-sectionlock-locked [data-action="addSection"] {
+    display: none !important;
+}
+
+/* No "move" cursor on locked sections, their activities or their entries in the course index. */
+.local-sectionlock-locked,
+.local-sectionlock-locked .activity-item,
+.local-sectionlock-locked .course-section-header,
+.local-sectionlock-locked .draggable,
+.local-sectionlock-locked [draggable],
+.local-sectionlock-locked .activity,
+.local-sectionlock-locked [data-for="cmitem"],
+.local-sectionlock-locked .courseindex-item {
+    cursor: auto !important;
+}
+
+.local-sectionlock-locked a,
+.local-sectionlock-locked .courseindex-link {
+    cursor: pointer !important;
+}
+
+.local-sectionlock-badge {
+    cursor: help;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+/* Greyed out choices in the "Move activity" dialog. */
+.local-sectionlock-disabled,
+.local-sectionlock-disabled:hover,
+.local-sectionlock-disabled:focus {
+    pointer-events: none !important;
+    opacity: .55;
+    text-decoration: none !important;
+    cursor: not-allowed !important;
+}
+/* stylelint-enable declaration-no-important */
